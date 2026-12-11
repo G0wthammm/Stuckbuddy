@@ -1,1 +1,1 @@
-# Stackbuddy
+# Stuckbuddy
