@@ -24,6 +24,9 @@ def _bool(name: str, default: bool) -> bool:
 class Settings:
     # Data source: "offline" serves bundled fixture data (no network needed).
     offline: bool = field(default_factory=lambda: _bool("STUCKBUDDY_OFFLINE", False))
+    # This handle always gets the bundled demo data, even in live mode, so anyone
+    # can try a deployed instance without a Codeforces account.
+    demo_handle: str = field(default_factory=lambda: os.getenv("STUCKBUDDY_DEMO_HANDLE", "demo").lower())
     codeforces_base_url: str = field(
         default_factory=lambda: os.getenv("CODEFORCES_BASE_URL", "https://codeforces.com/api")
     )
@@ -49,6 +52,9 @@ class Settings:
     data_dir: Path = field(
         default_factory=lambda: Path(os.getenv("STUCKBUDDY_DATA_DIR", str(BACKEND_DIR / "data")))
     )
+
+    # Built frontend to serve at "/" (set in the Docker image). Empty: API only.
+    static_dir: str = field(default_factory=lambda: os.getenv("STUCKBUDDY_STATIC_DIR", ""))
 
     @property
     def fixtures_dir(self) -> Path:

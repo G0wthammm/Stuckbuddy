@@ -59,9 +59,13 @@ class CodeforcesClient:
                 time.sleep(wait)
             self._last_call = time.monotonic()
 
+    def _is_demo(self, method: str, params: dict[str, Any]) -> bool:
+        handle = str(params.get("handle") or params.get("handles") or "").lower()
+        return method.startswith("user.") and bool(handle) and handle == self.settings.demo_handle
+
     def call(self, method: str, params: dict[str, Any] | None = None, ttl: int | None = None) -> Any:
         params = params or {}
-        if self.settings.offline:
+        if self.settings.offline or self._is_demo(method, params):
             return self._fixture(method, params)
 
         ttl = self.settings.cache_ttl_seconds if ttl is None else ttl

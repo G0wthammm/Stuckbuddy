@@ -1,0 +1,16 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: stuckbuddy
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: STUCKBUDDY_LLM
+        value: offline          # set to "anthropic" or "openai" and add the key below
+      - key: STUCKBUDDY_DEMO_HANDLE
+        value: demo
+      - key: ANTHROPIC_API_KEY
+        sync: false             # Render asks for this value; leave it empty for offline hints
+      - key: OPENAI_API_KEY
+        sync: false

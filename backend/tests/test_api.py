@@ -73,3 +73,23 @@ def test_live_client_reports_api_errors_and_caches(settings, tmp_path):
     assert cf.user_rating("someone") == []
     assert cf.user_rating("someone") == []  # second call is served from the cache
     assert calls.count("/api/user.rating") == 1
+
+
+def test_demo_handle_uses_fixtures_in_live_mode(settings, tmp_path):
+    live = dataclasses.replace(settings, offline=False, data_dir=tmp_path, demo_handle="demo")
+
+    def handler(request: httpx.Request):
+        raise AssertionError(f"demo handle must not hit the network: {request.url}")
+
+    cf = CodeforcesClient(live, http=httpx.Client(transport=httpx.MockTransport(handler)))
+    assert cf.user_info("Demo").handle == "Demo"
+    assert cf.user_submissions("demo")
+
+
+def test_hint_falls_back_to_problem_from_submissions(settings):
+    svc = Services(settings, store=Store(":memory:"))
+    svc.__dict__["problemset"] = []  # pretend the problemset doesn't contain it
+    client = TestClient(create_app(svc))
+    stuck = client.get("/api/weaknesses/gowtham").json()["stuck"][0]
+    r = client.post("/api/hint", json={"problem_key": stuck["key"], "level": 1, "handle": "gowtham"})
+    assert r.status_code == 200

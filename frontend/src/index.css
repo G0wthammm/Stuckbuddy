@@ -89,6 +89,10 @@ button.ghost:hover:not(:disabled) { border-color: var(--accent); color: var(--ac
 .empty { max-width: 620px; margin: 80px auto; text-align: center; }
 .empty h2 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: 12px; }
 .empty p { color: var(--muted); font-size: 15px; }
+.try-demo {
+  margin-top: 12px; background: transparent; color: var(--accent); border: 1px solid rgba(61, 220, 151, 0.4);
+}
+.try-demo:hover { background: rgba(61, 220, 151, 0.08); }
 .loading { text-align: center; padding: 80px 0; font-family: var(--mono); color: var(--muted); }
 .cursor { animation: blink 1s steps(1) infinite; color: var(--accent); }
 @keyframes blink { 50% { opacity: 0; } }

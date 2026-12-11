@@ -15,9 +15,11 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass
 from functools import cached_property
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .analysis import Profile, build_profile
@@ -123,6 +125,7 @@ def create_app(services: Services | None = None) -> FastAPI:
             "llm": svc.settings.llm_provider,
             "embedder": svc.settings.embedder,
             "retrieval": svc.settings.retrieval_mode,
+            "demo_handle": svc.settings.demo_handle,
         }
 
     @app.get("/api/profile/{handle}")
@@ -166,10 +169,18 @@ def create_app(services: Services | None = None) -> FastAPI:
 
     @app.post("/api/hint")
     def hint(req: HintRequest):
-        problem = cf(lambda: svc.problem_index.get(req.problem_key.strip().upper()))
+        key = req.problem_key.strip().upper()
+        prof = cf(svc.profile, req.handle) if req.handle else None
+        try:
+            problem = svc.problem_index.get(key)
+        except CodeforcesError:
+            problem = None  # problemset unavailable; the user's submissions may still have it
+        if problem is None and prof is not None and key in prof.attempts:
+            # Submissions carry the full problem, which covers problems missing from
+            # the problemset (old or gym problems, or the demo user's problems).
+            problem = prof.attempts[key].problem
         if problem is None:
             raise HTTPException(status_code=404, detail=f"Unknown problem {req.problem_key}")
-        prof = cf(svc.profile, req.handle) if req.handle else None
         result = svc.engine.hint(problem, req.level, prof, req.statement, req.tried)
         if req.handle:
             svc.store.log_hint(req.handle, problem.key, problem.name, req.level, result.text,
@@ -204,6 +215,11 @@ def create_app(services: Services | None = None) -> FastAPI:
     @app.get("/api/hints/{handle}")
     def hints(handle: str, limit: int = 50):
         return {"hints": svc.store.hint_history(handle, limit)}
+
+    # In production one server hosts both: the API above and the built dashboard here.
+    static = Path(svc.settings.static_dir) if svc.settings.static_dir else None
+    if static and static.is_dir():
+        app.mount("/", StaticFiles(directory=static, html=True), name="dashboard")
 
     return app
 

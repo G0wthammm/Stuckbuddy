@@ -2,6 +2,8 @@
 
 **A hint-only AI coach for Codeforces.** StuckBuddy reads your submission history, works out which topics you struggle with, and gives graded hints (nudge → approach → pseudocode) that are grounded in a technique knowledge base and checked by a guardrail, so they never hand you the full solution.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/G0wthammm/Stackbuddy)
+
 ![StuckBuddy dashboard](docs/dashboard.png)
 <sub>Screenshot uses the bundled demo data.</sub>
 
@@ -97,9 +99,28 @@ Tests and evaluation:
 
 ```bash
 cd backend
-pytest                       # 37 tests, no network needed
+pytest                       # 39 tests, no network needed
 python -m eval.run_eval      # retrieval + guardrail + end-to-end report
 ```
+
+## Deployment
+
+The repo deploys as one Docker service: the image builds the React dashboard and FastAPI serves it next to the API.
+
+**Render (free):** click the **Deploy to Render** button above, sign in with GitHub, and confirm. Render reads `render.yaml`, builds the `Dockerfile`, and gives you a URL like `https://stuckbuddy.onrender.com`. Leave the API key fields empty to use offline hints, or set `STUCKBUDDY_LLM=anthropic` plus a key for real model hints.
+
+Things to know about the free tier:
+- The service sleeps after about 15 minutes without traffic, so the first visit afterwards takes 30–60 seconds.
+- The disk is temporary: hint history and the review schedule reset when the service restarts. Add a Render disk or a hosted database to keep them.
+
+**Anywhere else with Docker:**
+
+```bash
+docker build -t stuckbuddy .
+docker run -p 8000:8000 stuckbuddy    # http://localhost:8000
+```
+
+On a deployed instance, the handle `demo` always loads the sample profile, so visitors without a Codeforces account can try it. Change it with `STUCKBUDDY_DEMO_HANDLE`.
 
 ### Configuration
 
@@ -114,6 +135,8 @@ Copy `backend/.env.example` and export the values you need.
 | `OPENAI_BASE_URL` | OpenAI | `http://localhost:11434/v1` for Ollama (free, local) |
 | `STUCKBUDDY_EMBEDDER` | `lsa` | `st` for sentence-transformers (`pip install sentence-transformers`) |
 | `STUCKBUDDY_RETRIEVAL` | `hybrid` | `hybrid`, `dense`, `bm25` |
+| `STUCKBUDDY_DEMO_HANDLE` | `demo` | handle that always gets the sample data |
+| `STUCKBUDDY_STATIC_DIR` | empty | folder of the built dashboard to serve at `/` (set in the Docker image) |
 
 ## API
 

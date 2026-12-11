@@ -51,16 +51,26 @@ export default function App() {
       setLoading(true)
       setError('')
       setSelected(null)
+      let ok = false
       try {
         const [profile, weak] = await Promise.all([api.profile(h), api.weaknesses(h)])
         setData({ profile, weak })
         saveHandle(h)
-        await refreshSide(h)
+        ok = true
       } catch (e) {
         setData(null)
         setError(e.message)
       } finally {
         setLoading(false)
+      }
+      // Practice picks need the full problemset; if that call fails, keep the
+      // rest of the dashboard and show the error instead of a blank page.
+      if (!ok) return
+      try {
+        await refreshSide(h)
+      } catch (e) {
+        setPractice(null)
+        setError(`Practice picks unavailable: ${e.message}`)
       }
     },
     [refreshSide],
@@ -90,8 +100,14 @@ export default function App() {
             Enter your Codeforces handle. StuckBuddy reads your submissions, finds the topics you
             struggle with, and gives graded hints that never spoil the full solution.
           </p>
-          {health?.offline && (
+          {health?.offline ? (
             <p className="muted">Demo mode is on: any handle loads the sample data.</p>
+          ) : (
+            health?.demo_handle && (
+              <button className="try-demo" onClick={() => submit(health.demo_handle)}>
+                No Codeforces account? Try the demo profile
+              </button>
+            )
           )}
         </section>
       )}

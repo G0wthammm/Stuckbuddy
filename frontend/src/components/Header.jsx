@@ -2,6 +2,12 @@ import { useState } from 'react'
 
 export default function Header({ handle, onSubmit, loading, health }) {
   const [value, setValue] = useState(handle)
+  const [shown, setShown] = useState(handle)
+  // Keep the input in sync when the handle changes elsewhere (the demo button).
+  if (handle !== shown) {
+    setShown(handle)
+    setValue(handle)
+  }
 
   return (
     <header className="header">
