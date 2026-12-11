@@ -1,0 +1,182 @@
+[
+ {
+  "contestId": 1840,
+  "contestName": "Codeforces Round 940 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 10945,
+  "ratingUpdateTimeSeconds": 1690543461,
+  "oldRating": 0,
+  "newRating": 750
+ },
+ {
+  "contestId": 1843,
+  "contestName": "Codeforces Round 943 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 9357,
+  "ratingUpdateTimeSeconds": 1691893295,
+  "oldRating": 750,
+  "newRating": 836
+ },
+ {
+  "contestId": 1846,
+  "contestName": "Codeforces Round 946 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 3613,
+  "ratingUpdateTimeSeconds": 1692638817,
+  "oldRating": 836,
+  "newRating": 1008
+ },
+ {
+  "contestId": 1849,
+  "contestName": "Codeforces Round 949 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 11703,
+  "ratingUpdateTimeSeconds": 1693284404,
+  "oldRating": 1008,
+  "newRating": 1045
+ },
+ {
+  "contestId": 1852,
+  "contestName": "Codeforces Round 952 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 11220,
+  "ratingUpdateTimeSeconds": 1694486645,
+  "oldRating": 1045,
+  "newRating": 1133
+ },
+ {
+  "contestId": 1855,
+  "contestName": "Codeforces Round 955 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 3613,
+  "ratingUpdateTimeSeconds": 1695417947,
+  "oldRating": 1133,
+  "newRating": 1231
+ },
+ {
+  "contestId": 1858,
+  "contestName": "Codeforces Round 958 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 6253,
+  "ratingUpdateTimeSeconds": 1696197825,
+  "oldRating": 1231,
+  "newRating": 1265
+ },
+ {
+  "contestId": 1861,
+  "contestName": "Codeforces Round 961 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 2747,
+  "ratingUpdateTimeSeconds": 1696992488,
+  "oldRating": 1265,
+  "newRating": 1242
+ },
+ {
+  "contestId": 1864,
+  "contestName": "Codeforces Round 964 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 5720,
+  "ratingUpdateTimeSeconds": 1697561074,
+  "oldRating": 1242,
+  "newRating": 1304
+ },
+ {
+  "contestId": 1867,
+  "contestName": "Codeforces Round 967 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 4515,
+  "ratingUpdateTimeSeconds": 1697980850,
+  "oldRating": 1304,
+  "newRating": 1331
+ },
+ {
+  "contestId": 1870,
+  "contestName": "Codeforces Round 970 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 6795,
+  "ratingUpdateTimeSeconds": 1699205835,
+  "oldRating": 1331,
+  "newRating": 1328
+ },
+ {
+  "contestId": 1873,
+  "contestName": "Codeforces Round 973 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 8058,
+  "ratingUpdateTimeSeconds": 1700401052,
+  "oldRating": 1328,
+  "newRating": 1362
+ },
+ {
+  "contestId": 1876,
+  "contestName": "Codeforces Round 976 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 9578,
+  "ratingUpdateTimeSeconds": 1701244443,
+  "oldRating": 1362,
+  "newRating": 1347
+ },
+ {
+  "contestId": 1879,
+  "contestName": "Codeforces Round 979 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 2600,
+  "ratingUpdateTimeSeconds": 1701792655,
+  "oldRating": 1347,
+  "newRating": 1384
+ },
+ {
+  "contestId": 1882,
+  "contestName": "Codeforces Round 982 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 9234,
+  "ratingUpdateTimeSeconds": 1702260453,
+  "oldRating": 1384,
+  "newRating": 1384
+ },
+ {
+  "contestId": 1885,
+  "contestName": "Codeforces Round 985 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 9547,
+  "ratingUpdateTimeSeconds": 1702689096,
+  "oldRating": 1384,
+  "newRating": 1319
+ },
+ {
+  "contestId": 1888,
+  "contestName": "Codeforces Round 988 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 10192,
+  "ratingUpdateTimeSeconds": 1703153212,
+  "oldRating": 1319,
+  "newRating": 1296
+ },
+ {
+  "contestId": 1891,
+  "contestName": "Codeforces Round 991 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 7925,
+  "ratingUpdateTimeSeconds": 1703681665,
+  "oldRating": 1296,
+  "newRating": 1345
+ },
+ {
+  "contestId": 1894,
+  "contestName": "Codeforces Round 994 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 6318,
+  "ratingUpdateTimeSeconds": 1704926302,
+  "oldRating": 1345,
+  "newRating": 1361
+ },
+ {
+  "contestId": 1897,
+  "contestName": "Codeforces Round 997 (Div. 2)",
+  "handle": "demo_user",
+  "rank": 5766,
+  "ratingUpdateTimeSeconds": 1705883681,
+  "oldRating": 1361,
+  "newRating": 1398
+ }
+]

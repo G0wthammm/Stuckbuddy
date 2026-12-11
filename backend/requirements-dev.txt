@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8.0
+ruff>=0.4
+# Optional: neural embeddings (STUCKBUDDY_EMBEDDER=st)
+# sentence-transformers>=3.0

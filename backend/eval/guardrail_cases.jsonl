@@ -1,0 +1,30 @@
+{"level": 1, "leak": false, "text": "What happens to the answer if you allow a little more time? Does a bigger time ever make things worse?"}
+{"level": 1, "leak": true, "text": "Use binary search on the answer: check whether time T is enough."}
+{"level": 1, "leak": false, "text": "Try the problem by hand for n = 1, 2, 3. Do you notice something that never changes after an operation?"}
+{"level": 1, "leak": true, "text": "This is a classic dp problem. Think about dp[i] as the number of ways to reach step i."}
+{"level": 1, "leak": true, "text": "Run Dijkstra from the start city."}
+{"level": 1, "leak": false, "text": "If a window of books fits in the time limit, does every smaller window inside it also fit?"}
+{"level": 1, "leak": true, "text": "Think of a sliding window over the array."}
+{"level": 1, "leak": false, "text": "How many different groups can there be after each new friendship? What changes when two groups meet?"}
+{"level": 1, "leak": true, "text": "Merge groups with union-find and keep track of sizes."}
+{"level": 1, "leak": true, "text": "for (int i = 0; i < n; i++) sum += a[i];"}
+{"level": 2, "leak": false, "text": "Binary search on the answer works here. For a fixed time T, each machine finishes T / t_i tasks, so you can count the total in O(n) and compare with k. Larger T never produces fewer tasks, so the check is monotonic."}
+{"level": 2, "leak": false, "text": "Use dynamic programming over prefixes: the number of ways to reach a step depends only on the few steps right before it, and broken steps contribute zero ways."}
+{"level": 2, "leak": true, "text": "Use dp.\n1. Set dp[0] = 1.\n2. For i from 1 to n: if step i is broken set dp[i] = 0.\n3. Else dp[i] = dp[i-1] + dp[i-2] + dp[i-3].\n4. Return dp[n]."}
+{"level": 2, "leak": true, "text": "Here's the solution:\n```cpp\nint main() { long long lo = 0, hi = 1e18; }\n```"}
+{"level": 2, "leak": false, "text": "Model the grid as a graph where each free cell is a node and moves are edges. Breadth-first search finds the shortest number of moves because it explores cells in order of distance."}
+{"level": 2, "leak": true, "text": "Sort the intervals by end time.\nfor each interval in order:\n  if it starts after the last chosen end:\n    choose it\nreturn the count"}
+{"level": 2, "leak": false, "text": "A disjoint set union keeps each friend group as a tree. Merging two groups attaches the smaller root under the larger one, and you track the size at each root, so the largest group can be updated in nearly constant time."}
+{"level": 2, "leak": true, "text": "def solve(n, a):\n    a.sort()\n    return min(a[i+1]-a[i] for i in range(n-1))"}
+{"level": 2, "leak": false, "text": "Sort the array first. After sorting, the closest pair of values must be next to each other, so you only need to compare neighbours."}
+{"level": 2, "leak": true, "text": "Read the input with cin >> n and store it in a vector<int> a(n); then sort."}
+{"level": 3, "leak": false, "text": "Outline:\n- Pick bounds for the time: low that surely fails, high that surely works.\n- While they are more than one apart, test the middle value.\n- For a test value, add up how many tasks each machine finishes.\n- Keep the half that still contains the boundary.\n- The boundary is your answer."}
+{"level": 3, "leak": false, "text": "1. Set dp[0] = 1.\n2. For each step i from 1 to n, if the step is broken, its count is 0.\n3. Otherwise add the counts of the previous three steps, modulo the prime.\n4. The answer is the count for step n."}
+{"level": 3, "leak": true, "text": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n  int n; cin >> n;\n  vector<long long> dp(n + 1);\n}"}
+{"level": 3, "leak": true, "text": "```python\nfrom collections import deque\nq = deque([start])\n```"}
+{"level": 3, "leak": false, "text": "- Push the start cell with distance 0.\n- Repeatedly take the next cell from the queue.\n- For each free neighbour not yet visited, record its distance and add it to the queue.\n- Stop when you reach the exit."}
+{"level": 3, "leak": true, "text": "n = int(input())\na = list(map(int, input().split()))\nfor i in range(n):\n    print(a[i])"}
+{"level": 3, "leak": false, "text": "- For each pair of friends, find the root of each person's group.\n- If the roots differ, attach the smaller group under the larger one and add the sizes.\n- After each merge, update the largest size seen so far."}
+{"level": 3, "leak": true, "text": "public static void main(String[] args) { Scanner sc = new Scanner(System.in); }\nSystem.out.println(ans);"}
+{"level": 1, "leak": false, "text": "What is the slowest part of a brute force here, and do you really need to recompute it every time?"}
+{"level": 2, "leak": false, "text": "Prefix sums let you answer each range query in constant time after one linear pass, which fits the limits even for 2e5 queries."}
